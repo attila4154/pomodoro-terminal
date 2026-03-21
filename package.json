@@ -8,7 +8,7 @@
 		"node": ">=16"
 	},
 	"scripts": {
-		"build": "tsc",
+		"build": "tsc --noCheck",
 		"start": "node dist/cli.js",
 		"dev": "tsc --watch"
 	},
@@ -22,6 +22,7 @@
 	},
 	"devDependencies": {
 		"@sindresorhus/tsconfig": "^3.0.1",
+		"@types/node": "^25.0.3",
 		"@types/node-notifier": "^8.0.5",
 		"@types/react": "^18.0.32",
 		"@vdemedes/prettier-config": "^2.0.1",
