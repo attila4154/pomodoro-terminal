@@ -1,10 +1,10 @@
 import {Box, Text} from 'ink';
-import React, {useContext, useEffect, useRef, useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {COLORS} from '../../config/colors.js';
-import {FEATURES} from '../../config/features.js';
 import {KeyPressActionContext} from '../../context/KeyPressActionContext.js';
 import * as terminal from '../../util/terminal.js';
 import {TaskInput} from './../TaskInput.js';
+import { useFocusMode } from './useFocusMode.js';
 
 function getPrintableTime(time: number) {
 	const minutes = Math.floor(time / 60);
@@ -23,36 +23,6 @@ function getColor(isRunning: boolean, isFocus: boolean) {
 
 	if (isRunning) return COLORS.REST_NOT_RUNNING;
 	return COLORS.REST_RUNNING;
-}
-
-function useFocusMode({
-	isRunning,
-	isFocus,
-}: {
-	isRunning: boolean;
-	isFocus: boolean;
-}) {
-	const isFocusModeRef = useRef(false);
-
-	useEffect(() => {
-		if (!FEATURES.FOCUS_MODE_TOGGLE) return;
-
-		const shouldBeFocusMode = isRunning && isFocus;
-
-		const timeout = setTimeout(async () => {
-			if (shouldBeFocusMode && !isFocusModeRef.current) {
-				if (await terminal.runEnableFocusShortcut()) {
-					isFocusModeRef.current = true;
-				}
-			} else if (!shouldBeFocusMode && isFocusModeRef.current) {
-				if (await terminal.runDisableFocusShortcut()) {
-					isFocusModeRef.current = false;
-				}
-			}
-		}, 0);
-
-		return () => clearTimeout(timeout);
-	}, [isRunning, isFocus]);
 }
 
 export function Counter({
