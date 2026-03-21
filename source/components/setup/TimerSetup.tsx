@@ -79,7 +79,7 @@ export function TimerSetup({
 			<ColumnBox>
 				<Text dimColor>Timer:</Text>
 				{timers.map(([min, sec], ind) => (
-					<Text dimColor>
+					<Text dimColor key={min}>
 						{ind + 1}. {min}/{sec}
 					</Text>
 				))}
@@ -93,6 +93,7 @@ export function TimerSetup({
 			<Text bold>Timer:</Text>
 			{timers.map((t, ind) => (
 				<Option
+					key={t[0]}
 					choice={ind}
 					selected={currentChoice === ind}
 					timer={t}

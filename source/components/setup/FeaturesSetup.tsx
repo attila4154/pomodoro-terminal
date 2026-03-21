@@ -67,7 +67,7 @@ export function FeaturesSetup({
 			<ColumnBox>
 				<Text dimColor>Features</Text>
 				{Object.entries(featureConfig).map(([feature, toggled]) => (
-					<Text dimColor>
+					<Text dimColor key={feature}>
 						[{toggled ? 'X' : ' '}] {feature}
 					</Text>
 				))}
@@ -84,6 +84,7 @@ export function FeaturesSetup({
 					feature={feature}
 					toggled={toggled}
 					selected={currentSelected === ind}
+					key={feature}
 				/>
 			))}
 		</Box>
