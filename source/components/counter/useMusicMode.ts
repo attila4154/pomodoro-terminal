@@ -29,4 +29,10 @@ export function useAppleMusicMode({
 
 		return () => clearTimeout(timeout);
 	}, [isRunning, isFocus]);
+
+	useEffect(() => {
+		return () => {
+			terminal.appleMusic.off();
+		};
+	}, []);
 }

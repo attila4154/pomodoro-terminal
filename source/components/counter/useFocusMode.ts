@@ -1,6 +1,6 @@
 import {useEffect, useRef} from 'react';
 import * as terminal from '../../util/terminal.js';
-import { useFeatureConfigContext } from '../../context/FeaturesContext.js';
+import {useFeatureConfigContext} from '../../context/FeaturesContext.js';
 
 export function useFocusMode({
 	isRunning,
@@ -13,7 +13,8 @@ export function useFocusMode({
 	const {featureConfig} = useFeatureConfigContext();
 
 	useEffect(() => {
-		const shouldBeFocusMode = featureConfig['focus_mode'] && isRunning && isFocus;
+		const shouldBeFocusMode =
+			featureConfig['focus_mode'] && isRunning && isFocus;
 
 		const timeout = setTimeout(async () => {
 			if (shouldBeFocusMode && !isFocusModeRef.current) {
@@ -29,4 +30,10 @@ export function useFocusMode({
 
 		return () => clearTimeout(timeout);
 	}, [isRunning, isFocus, featureConfig]);
+
+	useEffect(() => {
+		return () => {
+			terminal.runDisableFocusShortcut()
+		};
+	}, []);
 }
