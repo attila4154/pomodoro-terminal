@@ -69,7 +69,7 @@ export function useAllInput() {
 	const {actions} = useContext(KeyPressActionContext);
 
 	useInput((input, key) => {
-		const action = findAction(actions, input, key);
+		const action = findAction(actions.filter(a => a.enabled), input, key);
 		if (!action || !action.enabled || action.visible === false) return;
 
 		action.action();

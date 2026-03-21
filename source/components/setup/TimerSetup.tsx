@@ -11,17 +11,20 @@ import {
 	KeyPressActionContext,
 	useIsTyping,
 } from '../../context/KeyPressActionContext.js';
+import {ColumnBox} from '../util/ColumnBox.js';
 
 export type Timer = [number, number];
 
 export function TimerSetup({
-	visible,
+	isFocused,
+	setNextFocus,
 	timers,
 	setTimers,
 	timer,
 	setTimer,
 }: {
-	visible: boolean;
+	isFocused: boolean;
+	setNextFocus: () => void;
 	timers: Timer[];
 	setTimers: Dispatch<SetStateAction<Timer[]>>;
 	timer: Timer;
@@ -36,40 +39,58 @@ export function TimerSetup({
 	const maxChoice = timers.length;
 
 	useEffect(() => {
-		if (!visible) {
-			return;
+		function handleNextSelection() {
+			setChoice(prev => {
+				if (prev >= maxChoice) {
+					setNextFocus();
+					return maxChoice;
+				}
+
+				return prev + 1;
+			});
 		}
 
 		register({
 			key: ['downArrow', 'j', ['ctrl', 'n']],
 			description: 'next',
-			enabled: true,
+			enabled: isFocused,
+			visible: isFocused,
 			order: 1,
-			action: () =>
-				setChoice(prev => (prev >= maxChoice ? minChoice : prev + 1)),
+			action: handleNextSelection,
 		});
 		register({
 			key: ['upArrow', 'k', ['ctrl', 'p']],
 			description: 'prev',
-			enabled: true,
+			enabled: isFocused,
+			visible: isFocused,
 			order: 2,
 			action: () =>
-				setChoice(prev => (prev <= minChoice ? maxChoice : prev - 1)),
+				setChoice(prev => (prev <= minChoice ? minChoice : prev - 1)),
 		});
 
 		return () => {
 			unregister({description: 'next'});
 			unregister({description: 'prev'});
 		};
-	}, [maxChoice, visible]);
+	}, [maxChoice, isFocused]);
 
-	if (!visible) {
-		return null;
+	if (!isFocused) {
+		return (
+			<ColumnBox>
+				<Text dimColor>Timer:</Text>
+				{timers.map(([min, sec], ind) => (
+					<Text dimColor>
+						{ind + 1}. {min}/{sec}
+					</Text>
+				))}
+				<Text dimColor>{timers.length + 1}. Custom Timer</Text>
+			</ColumnBox>
+		);
 	}
 
 	return (
 		<Box flexDirection="column">
-			<Text>Timer:</Text>
+			<Text bold>Timer:</Text>
 			{timers.map((t, ind) => (
 				<Option
 					choice={ind}
@@ -87,6 +108,9 @@ export function TimerSetup({
 	);
 }
 
+// TimerSetup.Unfocused = function ({timers}: {timers: Timer[]}) {
+// };
+//
 function Option({
 	choice,
 	selected,

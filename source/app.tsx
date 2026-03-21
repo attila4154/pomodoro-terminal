@@ -142,9 +142,6 @@ function Tabs({tab, setTab}: {tab: number; setTab: (n: number) => void}) {
 			<Tab tabInd={2} curTab={tab} setTab={setTab}>
 				Config
 			</Tab>
-			<Tab tabInd={3} curTab={tab} setTab={setTab}>
-				Something
-			</Tab>
 		</Box>
 	);
 }

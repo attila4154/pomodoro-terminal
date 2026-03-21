@@ -1,38 +1,38 @@
 import React, {createContext, useContext, useState} from 'react';
 
-const DEFAULT_FEATURES_CONFIG = {
-	focus_mode: false,
-};
+export const FEATURES = ['focus_mode'] as const;
 
-type featureType = keyof typeof DEFAULT_FEATURES_CONFIG;
+export type featureType = (typeof FEATURES)[number];
+
+function getDefaultConfig() {
+	return Object.fromEntries(
+		FEATURES.map(feature => [feature, false]),
+	) as Record<featureType, boolean>;
+}
 
 // todo: make it persistent
 function useTempFeatureConfig() {
-	const [featureConfig, setFeatureConfig] = useState(DEFAULT_FEATURES_CONFIG);
+	const [featureConfig, setFeatureConfig] = useState(getDefaultConfig);
 
 	function isFeatureEnabled(feature: featureType) {
 		return featureConfig[feature];
 	}
 
-	async function enableFeature(feature: featureType) {
-		setFeatureConfig(prev => ({...prev, [feature]: true}));
-	}
-
-	async function disableFeature(feature: featureType) {
-		setFeatureConfig(prev => ({...prev, [feature]: false}));
+	async function toggleFeature(feature: featureType) {
+		setFeatureConfig(prev => ({...prev, [feature]: !prev[feature]}));
 	}
 
 	return {
+		featureConfig,
 		isFeatureEnabled,
-		enableFeature,
-		disableFeature,
+		toggleFeature
 	};
 }
 
 type FeatureConfigContextType = {
+	featureConfig: Record<featureType, boolean>;
 	isFeatureEnabled: (feature: featureType) => boolean;
-	enableFeature: (feature: featureType) => Promise<void>;
-	disableFeature: (feature: featureType) => Promise<void>;
+	toggleFeature: (feature: featureType) => Promise<void>;
 };
 
 const FeatureConfigContext = createContext({} as FeatureConfigContextType);
