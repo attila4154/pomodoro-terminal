@@ -6,50 +6,15 @@ import React, {
 	useEffect,
 	useState,
 } from 'react';
-import {COLORS} from '../config/colors.js';
+import {COLORS} from '../../config/colors.js';
 import {
 	KeyPressActionContext,
 	useIsTyping,
-} from '../context/KeyPressActionContext.js';
-
-function Option({
-	choice,
-	selected,
-	timer,
-	onSelect,
-}: {
-	choice: number;
-	selected: boolean;
-	timer: Timer;
-	onSelect: () => void;
-}) {
-	const {register, unregister} = useContext(KeyPressActionContext);
-	const [min, sec] = timer;
-
-	useEffect(() => {
-		if (selected) {
-			register({
-				key: 'return',
-				description: 'select',
-				enabled: true,
-				order: 3,
-				action: onSelect,
-			});
-		}
-
-		return selected ? () => unregister({description: 'select'}) : () => {};
-	}, [selected]);
-
-	return (
-		<Text color={selected ? COLORS.SELECTED : undefined}>
-			{choice + 1}. {min}/{sec}
-		</Text>
-	);
-}
+} from '../../context/KeyPressActionContext.js';
 
 export type Timer = [number, number];
 
-export function Setup({
+export function TimerSetup({
 	visible,
 	timers,
 	setTimers,
@@ -119,6 +84,41 @@ export function Setup({
 				onSubmit={timer => setTimers(prev => [...prev, timer])}
 			/>
 		</Box>
+	);
+}
+
+function Option({
+	choice,
+	selected,
+	timer,
+	onSelect,
+}: {
+	choice: number;
+	selected: boolean;
+	timer: Timer;
+	onSelect: () => void;
+}) {
+	const {register, unregister} = useContext(KeyPressActionContext);
+	const [min, sec] = timer;
+
+	useEffect(() => {
+		if (selected) {
+			register({
+				key: 'return',
+				description: 'select',
+				enabled: true,
+				order: 3,
+				action: onSelect,
+			});
+		}
+
+		return selected ? () => unregister({description: 'select'}) : () => {};
+	}, [selected]);
+
+	return (
+		<Text color={selected ? COLORS.SELECTED : undefined}>
+			{choice + 1}. {min}/{sec}
+		</Text>
 	);
 }
 

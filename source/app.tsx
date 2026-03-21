@@ -2,7 +2,7 @@ import {Box, Text, useApp, useInput} from 'ink';
 import React, {useContext, useEffect, useState} from 'react';
 import {ActionsFooter} from './components/ActionsFooter.js';
 import {Counter} from './components/counter/Counter.js';
-import {Setup, Timer} from './components/Setup.js';
+import {Setup} from './components/setup/Setup.js';
 import {CenteredBox} from './components/util/CenteredBox.js';
 import {COLORS} from './config/colors.js';
 import {FEATURES} from './config/features.js';
@@ -12,6 +12,7 @@ import {
 } from './context/KeyPressActionContext.js';
 import {useAllInput} from './hooks/useAllInput.js';
 import {clearScreen, runDisableFocusShortcut} from './util/terminal.js';
+import { Timer } from './components/setup/TimerSetup.js';
 
 function App() {
 	const app = useApp();
