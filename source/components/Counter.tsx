@@ -15,6 +15,16 @@ function getPrintableTime(time: number) {
 		.padStart(2, '0')}`;
 }
 
+function getColor(isRunning: boolean, isFocus: boolean) {
+	if (isFocus) {
+		if (isRunning) return COLORS.FOCUS_RUNNING;
+		return COLORS.FOCUS_NOT_RUNNING;
+	}
+
+	if (isRunning) return COLORS.REST_NOT_RUNNING;
+	return COLORS.REST_RUNNING;
+}
+
 function useFocusMode({
 	isRunning,
 	isFocus,
@@ -62,6 +72,8 @@ export function Counter({
 	const [isFocus, setIsFocus] = useState(true);
 	const [showTaskInput, setShowTaskInput] = useState(false);
 	const [task, setTask] = useState<string | null>(null);
+
+	const color = getColor(isRunning, isFocus);
 
 	useFocusMode({isFocus, isRunning});
 
@@ -157,15 +169,6 @@ export function Counter({
 		task,
 		visible,
 	]);
-
-	let color = undefined;
-	if (isFocus) {
-		if (isRunning) color = COLORS.FOCUS_RUNNING;
-		else color = COLORS.FOCUS_NOT_RUNNING;
-	} else {
-		if (isRunning) color = COLORS.REST_NOT_RUNNING;
-		else color = COLORS.REST_RUNNING;
-	}
 
 	if (!visible) {
 		return null;
