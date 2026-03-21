@@ -12,25 +12,24 @@ import {
 	useIsTyping,
 } from '../../context/KeyPressActionContext.js';
 import {ColumnBox} from '../util/ColumnBox.js';
+import { useTimers } from '../../hooks/useTimers.js';
 
 export type Timer = [number, number];
 
 export function TimerSetup({
 	isFocused,
 	setNextFocus,
-	timers,
-	setTimers,
 	timer,
 	setTimer,
 }: {
 	isFocused: boolean;
 	setNextFocus: () => void;
-	timers: Timer[];
-	setTimers: Dispatch<SetStateAction<Timer[]>>;
 	timer: Timer;
 	setTimer: Dispatch<SetStateAction<Timer>>;
 }) {
 	const {register, unregister} = useContext(KeyPressActionContext);
+	const {timers, addTimer, deleteTimer} = useTimers();
+
 	const [currentChoice, setChoice] = useState(() =>
 		timers.findIndex(t => t[0] === timer[0] && t[1] === timer[1]),
 	);
@@ -93,35 +92,35 @@ export function TimerSetup({
 			<Text bold>Timer:</Text>
 			{timers.map((t, ind) => (
 				<Option
-					key={t[0]}
+					key={`${t[0]}:${t[1]}`}
 					choice={ind}
 					selected={currentChoice === ind}
 					timer={t}
 					onSelect={() => setTimer(timers[ind]!)}
+					onDelete={() => deleteTimer(t)}
 				/>
 			))}
 			<CustomTimerInput
 				choice={maxChoice}
 				selected={currentChoice === maxChoice}
-				onSubmit={timer => setTimers(prev => [...prev, timer])}
+				onSubmit={addTimer}
 			/>
 		</Box>
 	);
 }
 
-// TimerSetup.Unfocused = function ({timers}: {timers: Timer[]}) {
-// };
-//
 function Option({
 	choice,
 	selected,
 	timer,
 	onSelect,
+	onDelete,
 }: {
 	choice: number;
 	selected: boolean;
 	timer: Timer;
 	onSelect: () => void;
+	onDelete: () => void;
 }) {
 	const {register, unregister} = useContext(KeyPressActionContext);
 	const [min, sec] = timer;
@@ -135,9 +134,19 @@ function Option({
 				order: 3,
 				action: onSelect,
 			});
+			register({
+				key: 'd',
+				description: 'delete',
+				enabled: true,
+				order: 3,
+				action: onDelete,
+			});
 		}
 
-		return selected ? () => unregister({description: 'select'}) : () => {};
+		return () => {
+			unregister({description: 'select'});
+			unregister({description: 'delete'});
+		};
 	}, [selected]);
 
 	return (

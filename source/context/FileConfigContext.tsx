@@ -1,9 +1,12 @@
 import fs from 'node:fs';
 import React, {createContext, useContext, useEffect, useState} from 'react';
 import {featureType, getDefaultFeatureConfig} from './FeaturesContext.js';
+import {Timer} from '../components/setup/TimerSetup.js';
+import { getDefaultTimers } from '../hooks/useTimers.js';
 
 export type Config = {
 	features: Record<featureType, boolean>;
+	timers: Timer[];
 };
 
 export type FileConfigContextType = {
@@ -34,11 +37,12 @@ export function FileConfigContextProvider({
 
 	function readConfig() {
 		// todo: incorrect structure error handling
+		// todo: add new features when they are added
 		try {
 			const data = fs.readFileSync('config.json', 'utf8');
-			return JSON.parse(data);
+			return JSON.parse(data) as Config;
 		} catch (e) {
-			return {features: getDefaultFeatureConfig()};
+			return {features: getDefaultFeatureConfig(), timers: getDefaultTimers()};
 		}
 	}
 

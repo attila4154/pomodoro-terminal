@@ -10,35 +10,27 @@ import {
 	KeyPressActionProvider,
 } from './context/KeyPressActionContext.js';
 import {useAllInput} from './hooks/useAllInput.js';
-import {clearScreen, runDisableFocusShortcut} from './util/terminal.js';
+import {clearScreen} from './util/terminal.js';
 import {Timer} from './components/setup/TimerSetup.js';
+import {FeatureConfigContextProvider} from './context/FeaturesContext.js';
 import {
-	FeatureConfigContextProvider,
-	useFeatureConfigContext,
-} from './context/FeaturesContext.js';
-import {FileConfigContextProvider} from './context/FileConfigContext.js';
+	FileConfigContextProvider,
+} from './context/FileConfigContext.js';
+import { useTimers } from './hooks/useTimers.js';
 
 function App() {
 	const app = useApp();
-	const {register, unregister, unregisterAll} = useContext(
-		KeyPressActionContext,
-	);
-	const {isFeatureEnabled} = useFeatureConfigContext();
+	const {timers} = useTimers();
+	const {register, unregister} = useContext(KeyPressActionContext);
 
 	const [tab, setTab] = useState(1);
-	const [timer, setTimer] = useState<Timer>([50, 10]);
-	const [timers, setTimers] = useState<Timer[]>([
-		[50, 10],
-		[25, 5],
-	]);
+	const [timer, setTimer] = useState<Timer>(timers[0] || [50, 10]);
 	const [showFooter, setShowFooter] = useState(true);
 
 	function quit() {
-		unregisterAll();
+		unregister({description: 'quit'});
+		unregister({key: 'h'});
 		setTab(9);
-		if (isFeatureEnabled('focus_mode')) {
-			runDisableFocusShortcut();
-		}
 		setTimeout(() => {
 			app.exit();
 			clearScreen();
@@ -83,8 +75,6 @@ function App() {
 					<Setup
 						visible={tab === 2}
 						timer={timer}
-						timers={timers}
-						setTimers={setTimers}
 						setTimer={n => {
 							setTimer(n);
 							setTab(1);

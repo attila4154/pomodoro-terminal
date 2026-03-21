@@ -5,14 +5,10 @@ import {FeaturesSetup} from './FeaturesSetup.js';
 
 export function Setup({
 	visible,
-	timers,
-	setTimers,
 	timer,
 	setTimer,
 }: {
 	visible: boolean;
-	timers: Timer[];
-	setTimers: Dispatch<SetStateAction<Timer[]>>;
 	timer: Timer;
 	setTimer: Dispatch<SetStateAction<Timer>>;
 }) {
@@ -27,8 +23,6 @@ export function Setup({
 			<TimerSetup
 				isFocused={focusedSection === 'timer'}
 				setNextFocus={() => setFocusedSection('features')}
-				timers={timers}
-				setTimers={setTimers}
 				timer={timer}
 				setTimer={setTimer}
 			/>
