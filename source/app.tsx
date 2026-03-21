@@ -12,7 +12,11 @@ import {
 import {useAllInput} from './hooks/useAllInput.js';
 import {clearScreen, runDisableFocusShortcut} from './util/terminal.js';
 import {Timer} from './components/setup/TimerSetup.js';
-import { FeatureConfigContextProvider, useFeatureConfigContext } from './context/FeaturesContext.js';
+import {
+	FeatureConfigContextProvider,
+	useFeatureConfigContext,
+} from './context/FeaturesContext.js';
+import {FileConfigContextProvider} from './context/FileConfigContext.js';
 
 function App() {
 	const app = useApp();
@@ -151,10 +155,12 @@ clearScreen();
 // todo: add some dummy header
 export default function () {
 	return (
-		<KeyPressActionProvider>
-			<FeatureConfigContextProvider>
-				<App />
-			</FeatureConfigContextProvider>
-		</KeyPressActionProvider>
+		<FileConfigContextProvider>
+			<KeyPressActionProvider>
+				<FeatureConfigContextProvider>
+					<App />
+				</FeatureConfigContextProvider>
+			</KeyPressActionProvider>
+		</FileConfigContextProvider>
 	);
 }

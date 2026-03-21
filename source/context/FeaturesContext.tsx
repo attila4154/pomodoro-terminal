@@ -1,31 +1,37 @@
-import React, {createContext, useContext, useState} from 'react';
+import React, {createContext, useContext} from 'react';
+import {useFileConfigContext} from './FileConfigContext.js';
 
 export const FEATURES = ['focus_mode'] as const;
 
 export type featureType = (typeof FEATURES)[number];
 
-function getDefaultConfig() {
+export function getDefaultFeatureConfig() {
 	return Object.fromEntries(
 		FEATURES.map(feature => [feature, false]),
 	) as Record<featureType, boolean>;
 }
 
-// todo: make it persistent
-function useTempFeatureConfig() {
-	const [featureConfig, setFeatureConfig] = useState(getDefaultConfig);
+function useFeatureConfig() {
+	const {config, setConfig} = useFileConfigContext();
 
 	function isFeatureEnabled(feature: featureType) {
-		return featureConfig[feature];
+		return config.features[feature];
 	}
 
 	async function toggleFeature(feature: featureType) {
-		setFeatureConfig(prev => ({...prev, [feature]: !prev[feature]}));
+		setConfig(prev => ({
+			...prev,
+			features: {
+				...prev?.features,
+				[feature]: !prev?.features[feature],
+			},
+		}));
 	}
 
 	return {
-		featureConfig,
+		featureConfig: config.features,
 		isFeatureEnabled,
-		toggleFeature
+		toggleFeature,
 	};
 }
 
@@ -46,7 +52,7 @@ export function FeatureConfigContextProvider({
 }: {
 	children: React.ReactNode;
 }) {
-	const config = useTempFeatureConfig();
+	const config = useFeatureConfig();
 
 	return (
 		<FeatureConfigContext.Provider value={{...config}}>
