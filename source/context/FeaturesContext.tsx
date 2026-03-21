@@ -1,7 +1,7 @@
 import React, {createContext, useContext} from 'react';
 import {useFileConfigContext} from './FileConfigContext.js';
 
-export const FEATURES = ['focus_mode'] as const;
+export const FEATURES = ['focus_mode', 'apple_music'] as const;
 
 export type featureType = (typeof FEATURES)[number];
 
@@ -18,12 +18,12 @@ function useFeatureConfig() {
 		return config.features[feature];
 	}
 
-	async function toggleFeature(feature: featureType) {
+	function toggleFeature(feature: featureType) {
 		setConfig(prev => ({
 			...prev,
 			features: {
-				...prev?.features,
-				[feature]: !prev?.features[feature],
+				...prev.features,
+				[feature]: !prev.features[feature],
 			},
 		}));
 	}
@@ -38,7 +38,7 @@ function useFeatureConfig() {
 type FeatureConfigContextType = {
 	featureConfig: Record<featureType, boolean>;
 	isFeatureEnabled: (feature: featureType) => boolean;
-	toggleFeature: (feature: featureType) => Promise<void>;
+	toggleFeature: (feature: featureType) => void;
 };
 
 const FeatureConfigContext = createContext({} as FeatureConfigContextType);

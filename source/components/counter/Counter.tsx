@@ -4,7 +4,8 @@ import {COLORS} from '../../config/colors.js';
 import {KeyPressActionContext} from '../../context/KeyPressActionContext.js';
 import * as terminal from '../../util/terminal.js';
 import {TaskInput} from './../TaskInput.js';
-import { useFocusMode } from './useFocusMode.js';
+import {useFocusMode} from './useFocusMode.js';
+import {useAppleMusicMode} from './useMusicMode.js';
 
 function getPrintableTime(time: number) {
 	const minutes = Math.floor(time / 60);
@@ -46,6 +47,7 @@ export function Counter({
 	const color = getColor(isRunning, isFocus);
 
 	useFocusMode({isFocus, isRunning});
+	useAppleMusicMode({isFocus, isRunning});
 
 	useEffect(() => {
 		if (isRunning) {

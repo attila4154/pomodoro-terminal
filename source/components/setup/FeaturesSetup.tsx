@@ -15,15 +15,22 @@ export function FeaturesSetup({
 	isFocused: boolean;
 	setPrevFocus: () => void;
 }) {
-	const [currentSelected] = useState(0);
+	const [currentSelected, setCurrentSelected] = useState(0);
 
 	const {featureConfig} = useFeatureConfigContext();
 	const {register, unregister} = useContext(KeyPressActionContext);
 
+	const max = Object.keys(featureConfig).length;
+
 	useEffect(() => {
-		function handlePrevSelection() {
-			setPrevFocus();
-		}
+		register({
+			key: ['downArrow', 'j', ['ctrl', 'n']],
+			description: 'next',
+			enabled: isFocused,
+			visible: isFocused,
+			order: 1,
+			action: handleNextSelection,
+		});
 
 		register({
 			key: ['upArrow', 'k', ['ctrl', 'p']],
@@ -37,6 +44,22 @@ export function FeaturesSetup({
 		return () => {
 			unregister({description: 'prev'});
 		};
+
+		function handlePrevSelection() {
+			setCurrentSelected(prev => {
+				if (prev <= 0) {
+					setPrevFocus();
+					return 0;
+				}
+				return prev - 1;
+			});
+		}
+
+		function handleNextSelection() {
+			setCurrentSelected(prev => {
+				return Math.min(max - 1, prev + 1);
+			});
+		}
 	}, [isFocused]);
 
 	if (!isFocused) {

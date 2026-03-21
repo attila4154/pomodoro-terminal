@@ -47,3 +47,21 @@ export function runDisableFocusShortcut(): Promise<boolean> {
 export function clearScreen() {
 	process.stdout.write('\x1Bc'); // ANSI clear screen
 }
+
+function runAppleScript(script: string) {
+	return new Promise((resolve, reject) => {
+		exec(`osascript -e '${script}'`, (error, stdout) => {
+			if (error) return reject(error);
+			resolve(stdout.trim());
+		});
+	});
+}
+
+export const appleMusic = {
+	on: async () => {
+		await runAppleScript('tell application "Music" to play');
+	},
+	off: async () => {
+		await runAppleScript('tell application "Music" to pause');
+	},
+};
