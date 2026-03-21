@@ -1,10 +1,10 @@
 import {Box, Text} from 'ink';
 import React, {useContext, useEffect, useRef, useState} from 'react';
-import {COLORS} from '../config/colors.js';
-import {FEATURES} from '../config/features.js';
-import {KeyPressActionContext} from '../context/KeyPressActionContext.js';
-import * as terminal from '../util/terminal.js';
-import {TaskInput} from './TaskInput.js';
+import {COLORS} from '../../config/colors.js';
+import {FEATURES} from '../../config/features.js';
+import {KeyPressActionContext} from '../../context/KeyPressActionContext.js';
+import * as terminal from '../../util/terminal.js';
+import {TaskInput} from './../TaskInput.js';
 
 function getPrintableTime(time: number) {
 	const minutes = Math.floor(time / 60);
