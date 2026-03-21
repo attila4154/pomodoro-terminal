@@ -10,12 +10,10 @@ export function useFocusMode({
 	isFocus: boolean;
 }) {
 	const isFocusModeRef = useRef(false);
-	const {isFeatureEnabled} = useFeatureConfigContext();
+	const {featureConfig} = useFeatureConfigContext();
 
 	useEffect(() => {
-		if (!isFeatureEnabled('focus_mode')) return;
-
-		const shouldBeFocusMode = isRunning && isFocus;
+		const shouldBeFocusMode = featureConfig['focus_mode'] && isRunning && isFocus;
 
 		const timeout = setTimeout(async () => {
 			if (shouldBeFocusMode && !isFocusModeRef.current) {
@@ -30,5 +28,5 @@ export function useFocusMode({
 		}, 0);
 
 		return () => clearTimeout(timeout);
-	}, [isRunning, isFocus]);
+	}, [isRunning, isFocus, featureConfig]);
 }
