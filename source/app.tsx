@@ -12,11 +12,8 @@ import {
 import {useAllInput} from './hooks/useAllInput.js';
 import {clearScreen} from './util/terminal.js';
 import {Timer} from './components/setup/TimerSetup.js';
-import {FeatureConfigContextProvider} from './context/FeaturesContext.js';
-import {
-	FileConfigContextProvider,
-} from './context/FileConfigContext.js';
-import { useTimers } from './hooks/useTimers.js';
+import {FileConfigContextProvider} from './context/FileConfigContext.js';
+import {useTimers} from './hooks/useTimers.js';
 
 function App() {
 	const app = useApp();
@@ -147,9 +144,7 @@ export default function () {
 	return (
 		<FileConfigContextProvider>
 			<KeyPressActionProvider>
-				<FeatureConfigContextProvider>
-					<App />
-				</FeatureConfigContextProvider>
+				<App />
 			</KeyPressActionProvider>
 		</FileConfigContextProvider>
 	);

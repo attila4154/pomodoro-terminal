@@ -1,12 +1,9 @@
 import React, {useContext, useEffect, useState} from 'react';
 import {Box, Text} from 'ink';
-import {
-	featureType,
-	useFeatureConfigContext,
-} from '../../context/FeaturesContext.js';
 import {KeyPressActionContext} from '../../context/KeyPressActionContext.js';
 import {ColumnBox} from '../util/ColumnBox.js';
 import {COLORS} from '../../config/colors.js';
+import {featureType, useFeatures} from '../../hooks/useFeatures.js';
 
 export function FeaturesSetup({
 	isFocused,
@@ -17,7 +14,7 @@ export function FeaturesSetup({
 }) {
 	const [currentSelected, setCurrentSelected] = useState(0);
 
-	const {featureConfig} = useFeatureConfigContext();
+	const {featureConfig} = useFeatures();
 	const {register, unregister} = useContext(KeyPressActionContext);
 
 	const max = Object.keys(featureConfig).length;
@@ -101,7 +98,7 @@ function FeatureToggle({
 	selected: boolean;
 }) {
 	const {register, unregister} = useContext(KeyPressActionContext);
-	const {toggleFeature} = useFeatureConfigContext();
+	const {toggleFeature} = useFeatures();
 
 	useEffect(() => {
 		register({

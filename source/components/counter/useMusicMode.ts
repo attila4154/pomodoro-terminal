@@ -1,6 +1,6 @@
 import {useEffect, useRef} from 'react';
 import * as terminal from '../../util/terminal.js';
-import {useFeatureConfigContext} from '../../context/FeaturesContext.js';
+import { useFeatures } from '../../hooks/useFeatures.js';
 
 export function useAppleMusicMode({
 	isRunning,
@@ -10,7 +10,7 @@ export function useAppleMusicMode({
 	isFocus: boolean;
 }) {
 	const isAppleMusicPlaying = useRef(false);
-	const {isFeatureEnabled} = useFeatureConfigContext();
+	const {isFeatureEnabled} = useFeatures();
 
 	useEffect(() => {
 		// checking specifically with function so that we don't toggle music when toggling in the settings

@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import React, {createContext, useContext, useEffect, useState} from 'react';
-import {featureType, getDefaultFeatureConfig} from './FeaturesContext.js';
 import {Timer} from '../components/setup/TimerSetup.js';
 import { getDefaultTimers } from '../hooks/useTimers.js';
+import { featureType, getDefaultFeatureConfig } from '../hooks/useFeatures.js';
 
 export type Config = {
 	features: Record<featureType, boolean>;

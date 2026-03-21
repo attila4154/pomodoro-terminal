@@ -1,6 +1,6 @@
 import {useEffect, useRef} from 'react';
 import * as terminal from '../../util/terminal.js';
-import {useFeatureConfigContext} from '../../context/FeaturesContext.js';
+import { useFeatures } from '../../hooks/useFeatures.js';
 
 export function useFocusMode({
 	isRunning,
@@ -10,7 +10,7 @@ export function useFocusMode({
 	isFocus: boolean;
 }) {
 	const isFocusModeRef = useRef(false);
-	const {featureConfig} = useFeatureConfigContext();
+	const {featureConfig} = useFeatures();
 
 	useEffect(() => {
 		const shouldBeFocusMode =
@@ -33,7 +33,7 @@ export function useFocusMode({
 
 	useEffect(() => {
 		return () => {
-			terminal.runDisableFocusShortcut()
+			terminal.runDisableFocusShortcut();
 		};
 	}, []);
 }
