@@ -3,12 +3,7 @@ import React, {useContext, useEffect, useRef, useState} from 'react';
 import {COLORS} from '../config/colors.js';
 import {FEATURES} from '../config/features.js';
 import {KeyPressActionContext} from '../context/KeyPressActionContext.js';
-import {
-	notify,
-	notifySound,
-	runDisableFocusShortcut,
-	runEnableFocusShortcut,
-} from '../util/terminal.js';
+import * as terminal from '../util/terminal.js';
 import {TaskInput} from './TaskInput.js';
 
 function getPrintableTime(time: number) {
@@ -36,11 +31,11 @@ function useFocusMode({
 
 		const timeout = setTimeout(async () => {
 			if (shouldBeFocusMode && !isFocusModeRef.current) {
-				if (await runEnableFocusShortcut()) {
+				if (await terminal.runEnableFocusShortcut()) {
 					isFocusModeRef.current = true;
 				}
 			} else if (!shouldBeFocusMode && isFocusModeRef.current) {
-				if (await runDisableFocusShortcut()) {
+				if (await terminal.runDisableFocusShortcut()) {
 					isFocusModeRef.current = false;
 				}
 			}
@@ -74,8 +69,8 @@ export function Counter({
 		if (isRunning) {
 			const id = setInterval(() => {
 				if (currentTime === 0) {
-					notify(isFocus ? 'Lock-in over!' : 'Time to cook');
-					notifySound();
+					terminal.notify(isFocus ? 'Lock-in over!' : 'Time to cook');
+					terminal.notifySound();
 					setIsFocus(prev => {
 						setCurrentTime(prev ? restTime : focusTime);
 						return !prev;
