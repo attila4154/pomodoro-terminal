@@ -5,20 +5,21 @@ import {Counter} from './components/counter/Counter.js';
 import {Setup} from './components/setup/Setup.js';
 import {CenteredBox} from './components/util/CenteredBox.js';
 import {COLORS} from './config/colors.js';
-import {FEATURES} from './config/features.js';
 import {
 	KeyPressActionContext,
 	KeyPressActionProvider,
 } from './context/KeyPressActionContext.js';
 import {useAllInput} from './hooks/useAllInput.js';
 import {clearScreen, runDisableFocusShortcut} from './util/terminal.js';
-import { Timer } from './components/setup/TimerSetup.js';
+import {Timer} from './components/setup/TimerSetup.js';
+import { FeatureConfigContextProvider, useFeatureConfigContext } from './context/FeaturesContext.js';
 
 function App() {
 	const app = useApp();
 	const {register, unregister, unregisterAll} = useContext(
 		KeyPressActionContext,
 	);
+	const {isFeatureEnabled} = useFeatureConfigContext();
 
 	const [tab, setTab] = useState(1);
 	const [timer, setTimer] = useState<Timer>([50, 10]);
@@ -31,7 +32,7 @@ function App() {
 	function quit() {
 		unregisterAll();
 		setTab(9);
-		if (FEATURES.FOCUS_MODE_TOGGLE) {
+		if (isFeatureEnabled('focus_mode')) {
 			runDisableFocusShortcut();
 		}
 		setTimeout(() => {
@@ -154,7 +155,9 @@ clearScreen();
 export default function () {
 	return (
 		<KeyPressActionProvider>
-			<App />
+			<FeatureConfigContextProvider>
+				<App />
+			</FeatureConfigContextProvider>
 		</KeyPressActionProvider>
 	);
 }

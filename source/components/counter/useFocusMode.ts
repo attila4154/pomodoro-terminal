@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
-import { FEATURES } from "../../config/features.js";
+import {useEffect, useRef} from 'react';
 import * as terminal from '../../util/terminal.js';
+import { useFeatureConfigContext } from '../../context/FeaturesContext.js';
 
 export function useFocusMode({
 	isRunning,
@@ -10,9 +10,10 @@ export function useFocusMode({
 	isFocus: boolean;
 }) {
 	const isFocusModeRef = useRef(false);
+	const {isFeatureEnabled} = useFeatureConfigContext();
 
 	useEffect(() => {
-		if (!FEATURES.FOCUS_MODE_TOGGLE) return;
+		if (!isFeatureEnabled('focus_mode')) return;
 
 		const shouldBeFocusMode = isRunning && isFocus;
 
