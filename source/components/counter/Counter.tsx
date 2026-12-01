@@ -3,7 +3,7 @@ import React, {useContext, useEffect, useState} from 'react';
 import {COLORS} from '../../config/colors.js';
 import {KeyPressActionContext} from '../../context/KeyPressActionContext.js';
 import * as terminal from '../../util/terminal.js';
-import {TaskInput} from './../TaskInput.js';
+import {TaskBox} from './../TaskInput.js';
 import {useFocusMode} from './useFocusMode.js';
 import {useAppleMusicMode} from './useMusicMode.js';
 
@@ -159,18 +159,14 @@ export function Counter({
 			>
 				<Text color={color}>🍅 {getPrintableTime(currentTime)}</Text>
 			</Box>
-			<TaskInput
+			<TaskBox
+				task={task ?? ''}
 				setTask={task => {
 					setTask(task);
 					setShowTaskInput(false);
 				}}
 				visible={showTaskInput}
 			/>
-			{!showTaskInput && task && (
-				<Box>
-					<Text>Working on {task}</Text>
-				</Box>
-			)}
 		</>
 	);
 }
