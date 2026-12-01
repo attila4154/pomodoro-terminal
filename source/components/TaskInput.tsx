@@ -3,22 +3,38 @@ import React, {useState} from 'react';
 import {COLORS} from '../config/colors.js';
 import {useIsTyping} from '../context/KeyPressActionContext.js';
 
-export function TaskInput({
+export function TaskBox({
 	visible,
+	task,
 	setTask,
 }: {
 	visible: boolean;
+	task: string;
 	setTask: (task: string | null) => void;
 }) {
 	if (!visible) {
+		if (task) {
+			return (
+				<Box>
+					<Text>Working on {task}</Text>
+				</Box>
+			);
+		}
+
 		return <Box height={1}></Box>;
 	}
 
-	return <TaskInputReal setTask={setTask} />;
+	return <TaskInputReal setTask={setTask} task={task} />;
 }
 
-function TaskInputReal({setTask}: {setTask: (task: string | null) => void}) {
-	const [taskInput, setTaskInput] = useState('');
+function TaskInputReal({
+	task,
+	setTask,
+}: {
+	task: string;
+	setTask: (task: string | null) => void;
+}) {
+	const [taskInput, setTaskInput] = useState(task);
 
 	useIsTyping(true);
 
