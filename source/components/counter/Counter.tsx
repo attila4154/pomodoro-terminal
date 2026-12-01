@@ -159,14 +159,13 @@ export function Counter({
 			>
 				<Text color={color}>🍅 {getPrintableTime(currentTime)}</Text>
 			</Box>
-			{showTaskInput && (
-				<TaskInput
-					setTask={task => {
-						setTask(task);
-						setShowTaskInput(false);
-					}}
-				/>
-			)}
+			<TaskInput
+				setTask={task => {
+					setTask(task);
+					setShowTaskInput(false);
+				}}
+				visible={showTaskInput}
+			/>
 			{!showTaskInput && task && (
 				<Box>
 					<Text>Working on {task}</Text>
